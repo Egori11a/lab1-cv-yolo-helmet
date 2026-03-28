@@ -1,0 +1,32 @@
+[
+  {
+    "experiment": "baseline",
+    "model": "yolo11n.pt",
+    "epochs": 1,
+    "imgsz": 416,
+    "batch": 8,
+    "weights": "C:\\Users\\Калорик\\Desktop\\code\\labs\\lab1-cv-yolo\\runs\\detect_fast_check2\\baseline\\weights\\best.pt",
+    "train_seconds": 34.5,
+    "metrics": {
+      "precision": 0.019464774007658617,
+      "recall": 0.2523136441171097,
+      "mAP50": 0.11141933369714842,
+      "mAP50-95": 0.057287109016458095
+    }
+  },
+  {
+    "experiment": "improved",
+    "model": "yolo11s.pt",
+    "epochs": 2,
+    "imgsz": 416,
+    "batch": 8,
+    "weights": "C:\\Users\\Калорик\\Desktop\\code\\labs\\lab1-cv-yolo\\runs\\detect_fast_check2\\improved\\weights\\best.pt",
+    "train_seconds": 119.66,
+    "metrics": {
+      "precision": 0.3421467387596353,
+      "recall": 0.4925056406075558,
+      "mAP50": 0.3803062287175756,
+      "mAP50-95": 0.19363405061250502
+    }
+  }
+]
