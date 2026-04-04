@@ -6,3 +6,5 @@ data/raw/
 data/helmet_yolo/
 data/source_path.json
 *.pt
+reports/*.log
+reports/*.err

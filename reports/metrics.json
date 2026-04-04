@@ -1,32 +1,150 @@
-[
-  {
-    "experiment": "baseline",
-    "model": "yolo11n.pt",
-    "epochs": 2,
-    "imgsz": 640,
-    "batch": 16,
-    "weights": "C:\\Users\\Калорик\\Desktop\\code\\labs\\lab1-cv-yolo\\runs\\detect\\baseline\\weights\\best.pt",
-    "train_seconds": 126.48,
-    "metrics": {
-      "precision": 0.044759651375184735,
-      "recall": 0.31513752140177126,
-      "mAP50": 0.1517051025798947,
-      "mAP50-95": 0.09439559756585902
+{
+  "generated_at_utc": "2026-04-04 08:05:05 UTC",
+  "profile": "full",
+  "device": "0",
+  "seed": 42,
+  "data": "C:\\Users\\Калорик\\Desktop\\code\\labs\\lab1-cv-yolo-helmet\\data\\helmet_yolo\\data.yaml",
+  "project": "C:\\Users\\Калорик\\Desktop\\code\\labs\\lab1-cv-yolo-helmet\\runs\\detect_p234_gpu",
+  "runs": [
+    {
+      "id": "s2_baseline_yolo11n",
+      "stage": "2_baseline",
+      "title": "Бейзлайн YOLO11n",
+      "hypothesis": "",
+      "model": "yolo11n.pt",
+      "pretrained": true,
+      "epochs": 3,
+      "imgsz": 640,
+      "batch": 16,
+      "optimizer": "auto",
+      "weights": "C:\\Users\\Калорик\\Desktop\\code\\labs\\lab1-cv-yolo-helmet\\runs\\detect_p234_gpu\\s2_baseline_yolo11n2\\weights\\best.pt",
+      "train_seconds": 33.26,
+      "metrics": {
+        "precision": 0.04961137776622538,
+        "recall": 0.3058489976524632,
+        "mAP50": 0.16612758539756958,
+        "mAP50-95": 0.10168207361387006
+      }
+    },
+    {
+      "id": "s2_baseline_yolo11s",
+      "stage": "2_baseline",
+      "title": "Бейзлайн YOLO11s",
+      "hypothesis": "",
+      "model": "yolo11s.pt",
+      "pretrained": true,
+      "epochs": 4,
+      "imgsz": 640,
+      "batch": 16,
+      "optimizer": "auto",
+      "weights": "C:\\Users\\Калорик\\Desktop\\code\\labs\\lab1-cv-yolo-helmet\\runs\\detect_p234_gpu\\s2_baseline_yolo11s\\weights\\best.pt",
+      "train_seconds": 199.56,
+      "metrics": {
+        "precision": 0.6920591770760561,
+        "recall": 0.6140353349068509,
+        "mAP50": 0.6759471917817218,
+        "mAP50-95": 0.41793957176492386
+      }
+    },
+    {
+      "id": "s3_hypothesis_aug",
+      "stage": "3_hypothesis",
+      "title": "Гипотеза H1: усиление аугментаций",
+      "hypothesis": "Усиление mixup и геометрических аугментаций улучшит полноту обнаружения.",
+      "model": "yolo11s.pt",
+      "pretrained": true,
+      "epochs": 3,
+      "imgsz": 640,
+      "batch": 16,
+      "optimizer": "auto",
+      "weights": "C:\\Users\\Калорик\\Desktop\\code\\labs\\lab1-cv-yolo-helmet\\runs\\detect_p234_gpu\\s3_hypothesis_aug\\weights\\best.pt",
+      "train_seconds": 152.23,
+      "metrics": {
+        "precision": 0.6535847070814861,
+        "recall": 0.5525136632705048,
+        "mAP50": 0.607171750505381,
+        "mAP50-95": 0.35685904596101536
+      }
+    },
+    {
+      "id": "s3_hypothesis_opt",
+      "stage": "3_hypothesis",
+      "title": "Гипотеза H2: оптимизатор AdamW + cosine LR",
+      "hypothesis": "AdamW и cosine LR обеспечат более устойчивую сходимость на мелких объектах.",
+      "model": "yolo11s.pt",
+      "pretrained": true,
+      "epochs": 3,
+      "imgsz": 640,
+      "batch": 16,
+      "optimizer": "AdamW",
+      "weights": "C:\\Users\\Калорик\\Desktop\\code\\labs\\lab1-cv-yolo-helmet\\runs\\detect_p234_gpu\\s3_hypothesis_opt\\weights\\best.pt",
+      "train_seconds": 151.0,
+      "metrics": {
+        "precision": 0.4869031341921613,
+        "recall": 0.38510130830075906,
+        "mAP50": 0.38354187686481533,
+        "mAP50-95": 0.20583342517992775
+      }
+    },
+    {
+      "id": "s3_improved_combo",
+      "stage": "3_improved",
+      "title": "Улучшенный бейзлайн (H1 + H2)",
+      "hypothesis": "",
+      "model": "yolo11s.pt",
+      "pretrained": true,
+      "epochs": 5,
+      "imgsz": 640,
+      "batch": 16,
+      "optimizer": "AdamW",
+      "weights": "C:\\Users\\Калорик\\Desktop\\code\\labs\\lab1-cv-yolo-helmet\\runs\\detect_p234_gpu\\s3_improved_combo\\weights\\best.pt",
+      "train_seconds": 250.8,
+      "metrics": {
+        "precision": 0.6239234230827141,
+        "recall": 0.6027795242284526,
+        "mAP50": 0.6049855680203065,
+        "mAP50-95": 0.3142892619688424
+      }
+    },
+    {
+      "id": "s4_custom_baseline",
+      "stage": "4_custom_baseline",
+      "title": "Собственная модель: базовая конфигурация",
+      "hypothesis": "",
+      "model": "models/custom_helmet_yolo.yaml",
+      "pretrained": false,
+      "epochs": 6,
+      "imgsz": 640,
+      "batch": 16,
+      "optimizer": "SGD",
+      "weights": "C:\\Users\\Калорик\\Desktop\\code\\labs\\lab1-cv-yolo-helmet\\runs\\detect_p234_gpu\\s4_custom_baseline\\weights\\best.pt",
+      "train_seconds": 119.28,
+      "metrics": {
+        "precision": 0.00034795028110682627,
+        "recall": 0.00849673202614379,
+        "mAP50": 0.00018986237229461924,
+        "mAP50-95": 6.544468156406223e-05
+      }
+    },
+    {
+      "id": "s4_custom_improved",
+      "stage": "4_custom_improved",
+      "title": "Собственная модель: улучшенная конфигурация",
+      "hypothesis": "",
+      "model": "models/custom_helmet_yolo.yaml",
+      "pretrained": "yolo11n.pt",
+      "epochs": 8,
+      "imgsz": 640,
+      "batch": 16,
+      "optimizer": "AdamW",
+      "weights": "C:\\Users\\Калорик\\Desktop\\code\\labs\\lab1-cv-yolo-helmet\\runs\\detect_p234_gpu\\s4_custom_improved\\weights\\best.pt",
+      "train_seconds": 189.28,
+      "metrics": {
+        "precision": 0.0008787372267499077,
+        "recall": 0.07314814814814814,
+        "mAP50": 0.0007465098207807626,
+        "mAP50-95": 0.00021404225024817123
+      }
     }
-  },
-  {
-    "experiment": "improved",
-    "model": "yolo11s.pt",
-    "epochs": 3,
-    "imgsz": 640,
-    "batch": 16,
-    "weights": "C:\\Users\\Калорик\\Desktop\\code\\labs\\lab1-cv-yolo\\runs\\detect\\improved\\weights\\best.pt",
-    "train_seconds": 371.72,
-    "metrics": {
-      "precision": 0.40045269165877223,
-      "recall": 0.429115506263817,
-      "mAP50": 0.3320696299162815,
-      "mAP50-95": 0.16929523029122034
-    }
-  }
-]
+  ]
+}
